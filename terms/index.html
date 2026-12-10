@@ -4764,6 +4764,120 @@ body.look-plain .area-hero::after { background: linear-gradient(180deg, rgba(0,0
   body.look-plain .svc-hero::after, body.look-plain .area-hero::after { background: linear-gradient(180deg, rgba(0,0,0,0.66), rgba(0,0,0,0.62)); }
   body.look-plain .cg-hero::after { background: linear-gradient(180deg, rgba(0,0,0,0.42), rgba(0,0,0,0.38)); }
 }
+/* review-round-nov-2026:start */
+/* ── Review round 2026-11-27: fixes from the page reviews of the first four plain sites ── */
+/* (The review-round start and end markers around this round's three additions let older tests compare the rest of the file
+   with earlier commits: tests/review_round.py. Keep new rules of a later round outside them.) */
+/* The bar's height as a value the page reuses: 80px, or 116px under the centred-logo bar from 769px up; the emergency strip
+   adds --plain-strip-h (set in its own block). A section reached by an in-page link stops 12px below the whole bar and
+   the sticky side columns of the FAQ and blog pages sit just under it, at every width. */
+body.look-plain { --plain-bar-h: 80px; --plain-strip-h: 0px; }
+@media (min-width: 769px) {
+  body.look-plain:has(#site-nav.nav-variant-split-centered-logo) { --plain-bar-h: 116px; }
+}
+body.look-plain :target { scroll-margin-top: calc(var(--plain-bar-h) + var(--plain-strip-h) + 12px); }
+body.look-plain .faq-categories { top: calc(var(--plain-bar-h) + var(--plain-strip-h) + 8px); }
+body.look-plain .post-sidebar { top: calc(var(--plain-bar-h) + var(--plain-strip-h) + 16px); }
+/* Centred-logo bar (split_centered_logo): always two rows of 64px and 52px from 769px up, so the bar is the 116px the page
+   leaves for it. The tighter column gap of 1200 to 1399px must not open a gap between the rows; from 769 to 1199px, where
+   the page links live in the menu, the menu button takes their place at the left of the second row and the phone number
+   and quote button stay at its right. The logo keeps its one-line form on its own centred row. */
+@media (min-width: 769px) {
+  body.look-plain #site-nav.nav-variant-split-centered-logo .nav-inner { row-gap: 0; }
+}
+@media (min-width: 769px) and (max-width: 1199px) {
+  body.look-plain #site-nav.nav-variant-split-centered-logo .nav-inner { grid-template-columns: auto 1fr; }
+  body.look-plain #site-nav.nav-variant-split-centered-logo .nav-hamburger { grid-column: 1; grid-row: 2; justify-self: start; margin-left: -12px; }
+  body.look-plain #site-nav.nav-variant-split-centered-logo .nav-actions { grid-column: 2; grid-row: 2; justify-self: end; margin-left: 0; }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+  body.look-plain #site-nav.nav-variant-split-centered-logo .nav-logo .nav-logo-one-line { flex-direction: row-reverse; align-items: baseline; gap: 0.4em; }
+  body.look-plain #site-nav.nav-variant-split-centered-logo .nav-logo .nav-logo-one-line .nav-logo-name { font-size: 18px; }
+}
+/* About page numbers band: two or three tiles whose figure may be a short phrase ("6 Communities", "25 miles"). Each tile is as wide
+   as its text, the group sits in the middle of the band and a figure stays on one line; on phones the tiles stack. */
+body.look-plain .stats-band-grid { display: flex; flex-wrap: wrap; justify-content: center; max-width: none; }
+body.look-plain .stats-band-item { flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 16px 40px; }
+body.look-plain .stats-band-value { font-size: clamp(36px, 4.4vw, 56px); white-space: nowrap; }
+body.look-plain .stats-band-grid:has(> .stats-band-item:nth-child(3)) .stats-band-value { font-size: clamp(32px, 3.6vw, 46px); }
+@media (max-width: 999px) {
+  body.look-plain .stats-band-item { padding: 14px 28px; }
+}
+@media (max-width: 768px) {
+  body.look-plain .stats-band-grid { flex-direction: column; align-items: center; }
+  body.look-plain .stats-band-item { padding: 20px 8px; width: 100%; max-width: 320px; }
+  body.look-plain .stats-band-item + .stats-band-item { border-left: 0; border-top: 1px solid rgba(255,255,255,0.18); }
+  body.look-plain .stats-band-value, body.look-plain .stats-band-grid:has(> .stats-band-item:nth-child(3)) .stats-band-value { font-size: clamp(30px, 9vw, 40px); white-space: normal; overflow-wrap: anywhere; }
+}
+/* Light footer (footer_variant light_minimal): the copyright line is dark on the white footer. The white small-print rule above is
+   written for the brand-colour footer and names the line's spans directly, so the light footer's own colour never reached them. */
+body.look-plain #site-footer.footer-variant-light-minimal .footer-bottom span { color: var(--text-mid); }
+/* A gallery photo with no caption shows no caption chip (the solid backing above painted a small dark box on its own) */
+body.look-plain .gallery-caption:empty { display: none; }
+/* Phones: forms fit the screen. Cloudflare's spam-check widget is never narrower than 300px, so a form panel's padding must leave
+   it 300px: the contact page's two cards may shrink with the screen (a grid item otherwise grows to its widest child), panels
+   take 12px side padding up to 420px, and up to 375px the page gutter around a form drops to 16px. */
+body.look-plain .contact-grid > * { min-width: 0; }
+@media (max-width: 420px) {
+  body.look-plain .contact-form-wrap, body.look-plain .quote-form-card, body.look-plain #contact:not(.form-variant-inline-panel) .contact-form { padding-left: 12px; padding-right: 12px; }
+}
+@media (max-width: 375px) {
+  body.look-plain .contact-main > .container, body.look-plain .quote-form-section > .container, body.look-plain #contact > .container { padding-left: 16px; padding-right: 16px; }
+}
+/* Price guide pages: the top photo is tinted with the site's own brand colour (the template's tint is a fixed dark green; Stage 4
+   hands the photo over as --cg-photo), under an even darkening so white text holds 4.5:1 from edge to edge on any photo. */
+body.look-plain .cg-hero[style*="--cg-photo"] { background-image: linear-gradient(color-mix(in srgb, var(--color-primary) 55%, transparent), color-mix(in srgb, var(--color-primary) 55%, transparent)), var(--cg-photo); }
+body.look-plain .cg-hero[style*="--cg-photo"]::after { background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.40)); }
+/* "More price guides": a plain list of the site's other price guide pages, thin rules between the links */
+body.look-plain .cg-more { padding: 8px 0 64px; }
+body.look-plain .cg-more .container { max-width: 920px; }
+body.look-plain .cg-more h2 { font-size: 24px; margin: 0 0 12px; }
+body.look-plain .cg-more-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+body.look-plain .cg-more-list li { border-bottom: 1px solid var(--border); }
+body.look-plain .cg-more-list a { display: block; padding: 14px 0; font-size: 17px; font-weight: 600; color: var(--color-primary); }
+body.look-plain .cg-more-list a:hover { text-decoration: underline; }
+/* review-round-nov-2026:end */
+/* legibility-nov-2026:start */
+/* Legibility fixes 2026-11-27, from what tools/legibility_check.py measured on the first plain sites. One marked chunk
+   so older tests can compare "today minus these fixes" (tests/legibility_round.py); every rule is scoped to the plain look.
+   Numbers band: where the brand accent is under 3:1 on the brand colour the assembler adds stats-figure-plain and the
+   figures are white (Naples coral on green measured 2.3:1). A readable accent keeps its colour. */
+body.look-plain.stats-brand-band.stats-figure-plain #stats-bar .stat-value { color: #fff; }
+/* Call-to-action band: the paragraph sits inside .cta-band-inner, so the rule above for "#cta-band > .container > p"
+   never reached it and it stayed at the classic 75% white (4.1 to 4.4:1 over the tinted photo). This is the intended 92%. */
+body.look-plain #cta-band .cta-band-sub { color: rgba(255,255,255,0.92); }
+/* Blog post top section: the breadcrumb and the date line are full white, and a dark scrim sits behind the text block
+   (it fades in over the block's top padding), so a pale photo cannot wash them out: 30% black keeps white text at 4.5:1 or better even where the photo is pure
+   white over these brand colours. The photo keeps its 45%. */
+body.look-plain .post-hero-overlay { background-image: linear-gradient(180deg, rgba(0,0,0,0) 0, rgba(0,0,0,0.3) 40px, rgba(0,0,0,0.3) 100%); }
+body.look-plain .post-breadcrumb, body.look-plain .post-breadcrumb a, body.look-plain .post-meta { color: #fff; }
+/* Photo service cards (photo_overlay): the dark fade hangs from the card title, so however long the card's text is the
+   title and the text sit on it. It replaces the fade that was fixed at 20% to 72% of the card's height (a long text
+   pushed the title up into its light part: 2.7:1 on a pale photo). The icon tile stays above it. */
+body.look-plain #services.services-variant-photo-overlay .svc-photo::after { background: rgba(10,22,30,0.05); }
+body.look-plain #services.services-variant-photo-overlay .service-card h3::before { content: ""; position: absolute; z-index: -1; left: -22px; right: -22px; top: -110px; height: 1200px; pointer-events: none; background: linear-gradient(180deg, rgba(10,22,30,0) 0, rgba(10,22,30,0.5) 110px, rgba(10,22,30,0.88) 180px); }
+body.look-plain #services.services-variant-photo-overlay .service-icon { z-index: 2; }
+/* Heading faces that are hard to read small (config/font_traits.json: small-bodied like Cormorant Garamond, whose 17px
+   reads like 12.8px, or condensed like Bebas Neue): the assembler adds heading-face-small and the headings of 18px and
+   under, the contents and sidebar titles, the footer brand name and the logo kicker are set in the body font, bold.
+   Larger headings keep the heading face. */
+body.look-plain.heading-face-small #services:not(.services-variant-photo-overlay) .service-card h3, body.look-plain.heading-face-small .area-service-card h3, body.look-plain.heading-face-small .vp-text h3, body.look-plain.heading-face-small .vp-text h4, body.look-plain.heading-face-small .vp-card h3, body.look-plain.heading-face-small .process-step h3, body.look-plain.heading-face-small .application-item h3, body.look-plain.heading-face-small .related-card h3, body.look-plain.heading-face-small .cg-faq-item h3, body.look-plain.heading-face-small .blog-card-title, body.look-plain.heading-face-small .contact-info-header h2, body.look-plain.heading-face-small .sidebar-card h3, body.look-plain.heading-face-small .cg-toc-title, body.look-plain.heading-face-small #site-footer .footer-brand-link, body.look-plain.heading-face-small #site-nav .nav-logo .nav-logo-kicker { font-family: var(--font-body); font-weight: 700; }
+/* Footer disclaimer: 14px on both footers (it was 13.5px, and 13px on the light footer: one paragraph on every page,
+   which alone put 7 to 9% of a referral site's characters under 14px). */
+body.look-plain .footer-disclaimer, body.look-plain #site-footer.footer-variant-light-minimal .footer-disclaimer { font-size: 14px; }
+/* Blog pages toggle `is-open` (templates/blog-*.html); open the menu and the dropdown on it too. */
+body.look-plain .nav-mobile-menu.is-open { display: flex; }
+body.look-plain .nav-dropdown.is-open .nav-dropdown-menu { opacity: 1; pointer-events: auto; transform: translateY(0); visibility: visible; }
+/* legibility-nov-2026:end */
+/* template-round-nov-2026:start */
+/* ── Template round 2026-11-27 (tests/test_plain_template_round.py; the start and end markers let older tests set this
+   chunk aside: tests/template_round.py) ── */
+/* The open phone menu sits inside the fixed top bar, so a menu taller than the screen was cut off with no way to reach
+   its last links and button (Naples, Bakersfield on a 390x667 phone). It now scrolls inside what is left of the screen
+   under the bar (and the strip, where a site shows one), on every top bar and on the blog pages, whose script opens it
+   with `is-open`. The dynamic viewport height keeps the last button above a phone browser's toolbar. */
+body.look-plain #site-nav .nav-mobile-menu.open, body.look-plain #site-nav .nav-mobile-menu.is-open { max-height: calc(100vh - var(--plain-bar-h) - var(--plain-strip-h)); max-height: calc(100dvh - var(--plain-bar-h) - var(--plain-strip-h)); overflow-y: auto; overscroll-behavior: contain; }
+/* template-round-nov-2026:end */
 /* === end look-plain === */
 
     /* ── LEGAL DOC TEMPLATE (terms.html / privacy.html) ──────────────────── */
@@ -4785,7 +4899,61 @@ body.look-plain .area-hero::after { background: linear-gradient(180deg, rgba(0,0
     .legal-toc ol { margin: 0 0 0 24px; }
     .legal-toc li { margin-bottom: 6px; font-size: 14px; }
   </style>
-  
+  <!-- ga4-tag:start -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MQ6ZYCNX7J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MQ6ZYCNX7J');
+  </script>
+  <script>
+  (function(){
+    function send(name, params){
+      try { if (typeof window.gtag === 'function') { window.gtag('event', name, params); } } catch (_) {}
+    }
+    function shown(el, value){ return !!el && el.style && el.style.display === value; }
+    function watchForm(form){
+      var thanks = form.parentElement ? form.parentElement.querySelector('.form-thank-you') : null;
+      var sent = false;
+      function check(){
+        if (sent) { return; }
+        if (shown(form, 'none') && (thanks ? shown(thanks, 'flex') : true)) {
+          sent = true;
+          send('generate_lead', { form_name: form.getAttribute('name') || '' });
+        }
+      }
+      var obs = new MutationObserver(check);
+      obs.observe(form, { attributes: true, attributeFilter: ['style'] });
+      if (thanks) { obs.observe(thanks, { attributes: true, attributeFilter: ['style'] }); }
+    }
+    function where(a){
+      var spots = [['#mobile-cta', 'mobile_bar'], ['#mobile-nav', 'mobile_menu'], ['.form-thank-you', 'thank_you'],
+                   ['.form-error', 'form_error'], ['footer', 'footer'], ['header, nav', 'nav'], ['.hero, #hero', 'hero']];
+      for (var i = 0; i < spots.length; i++) {
+        if (a.closest(spots[i][0])) { return spots[i][1]; }
+      }
+      var sec = a.closest('section[id]');
+      return sec ? sec.id : 'page';
+    }
+    function init(){
+      try {
+        if (!window.MutationObserver || !Element.prototype.closest) { return; }
+        var forms = document.querySelectorAll('form[data-leads-form]');
+        for (var i = 0; i < forms.length; i++) { watchForm(forms[i]); }
+        document.addEventListener('click', function(e){
+          try {
+            var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+            if (a) { send('phone_call_click', { link_location: where(a) }); }
+          } catch (_) {}
+        }, true);
+      } catch (_) {}
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+  })();
+  </script>
+  <!-- ga4-tag:end -->
 </head>
 <body class="look-plain order-process-first">
   
@@ -4842,7 +5010,7 @@ body.look-plain .area-hero::after { background: linear-gradient(180deg, rgba(0,0
   <section class="legal-hero">
     <div class="container">
       <h1>Terms of Service</h1>
-      <p class="legal-meta">Site: <strong>https://universityparkturfco.com/</strong> · Operator: <strong>Brandon Fiume</strong> · Last Updated: <strong>November 19, 2026</strong></p>
+      <p class="legal-meta">Site: <strong>https://universityparkturfco.com/</strong> · Operator: <strong>Brandon Fiume</strong> · Last Updated: <strong>December 10, 2026</strong></p>
     </div>
   </section>
 
@@ -5002,7 +5170,7 @@ body.look-plain .area-hero::after { background: linear-gradient(180deg, rgba(0,0
             <li><a href="/services/pool-surround-turf/">Pool Surround Turf</a></li>
             <li><a href="/services/play-area-and-sport-turf/">Play Area and Sport Turf</a></li>
 </ul></div>
-    <div class="footer-col"><h4>Inquiry</h4><ul><li><a href="/contact/">Request Quote</a></li><li><a href="/about/">About Us</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/blog/">Blog</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li></ul></div>
+    <div class="footer-col"><h4>Inquiry</h4><ul><li><a href="/contact/">Request Quote</a></li><li><a href="/about/">About Us</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/blog/">Blog</a></li><li><a href="/cost-guides/artificial-turf-cost-dallas/">Price Guide</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li></ul></div>
     <div class="footer-col"><h4>Serving the Park Cities</h4><ul><li><a href="/areas/highland-park/">Highland Park</a></li><li><a href="/areas/preston-hollow/">Preston Hollow</a></li><li><a href="/areas/greenway-parks/">Greenway Parks</a></li><li><a href="/areas/bluffview/">Bluffview</a></li><li><a href="/areas/devonshire/">Devonshire</a></li></ul></div>
   </div></div></div>
   <div class="container"></div>
